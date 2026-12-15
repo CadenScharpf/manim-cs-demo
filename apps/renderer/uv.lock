@@ -159,7 +159,7 @@ wheels = [
 [[package]]
 name = "manimcs"
 version = "0.5.0"
-source = { git = "https://github.com/CadenScharpf/manim-cs.git?rev=686183b697088d8e1cfc88dab1b63eef975773ec#686183b697088d8e1cfc88dab1b63eef975773ec" }
+source = { git = "https://github.com/CadenScharpf/manim-cs.git?rev=be32596f2b1a1c5e47ed8ca134e639d335fc2c11#be32596f2b1a1c5e47ed8ca134e639d335fc2c11" }
 dependencies = [
     { name = "manim" },
 ]
@@ -180,7 +180,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "manimcs", git = "https://github.com/CadenScharpf/manim-cs.git?rev=686183b697088d8e1cfc88dab1b63eef975773ec" },
+    { name = "manimcs", git = "https://github.com/CadenScharpf/manim-cs.git?rev=be32596f2b1a1c5e47ed8ca134e639d335fc2c11" },
     { name = "psycopg", extras = ["binary"], specifier = ">=3.2,<4" },
 ]
 

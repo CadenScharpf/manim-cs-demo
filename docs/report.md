@@ -6,9 +6,21 @@
 
 - TanStack Start, Router, Form and Query power the editor. Visitors can reorder by pointer or keyboard, share an array, play a matching Manim example and download generated videos. Wide screens place the editor beside the video, with the editor first on mobile.
 - PostgreSQL and Drizzle store render jobs and anonymous request ownership. The worker claims durable jobs, runs the original Python library in an isolated child, verifies H.264 MP4s and removes expired media. nginx serves seekable videos. Quotas, cancellation and reuse operate on the shared queue.
-- Manim-CS gained reusable sorting traces, consistent scenes, scoped render settings and modern Python packaging. The original `ManimCsEngine.generate()` entry point remains available. Sorting tiles use Pango text. The tested demo pins library commit `686183b697088d8e1cfc88dab1b63eef975773ec`.
+- Manim-CS gained reusable sorting traces, consistent scenes, scoped render settings and modern Python packaging. The original `ManimCsEngine.generate()` entry point remains available. Sorting tiles use Pango text. The demo pins library commit `be32596f2b1a1c5e47ed8ca134e639d335fc2c11`.
 - Compose includes a Dev Container workflow, a loopback production build and HomeLab ingress. CI tests each release before advancing the `production` branch. The Windows deploy task uses Git, Docker Compose, an exclusive lock, saved release state and health-checked rollback.
-- WindowsHomeLab branch `manimcs-demo-ingress` stages the HTTPS vhost. Portfolio 2.0 branch `manimcs-demo-link` adds the **Try live demo** link to the featured project. Activate both during rollout.
+- The HomeLab HTTPS vhost and Portfolio **Try live demo** link are staged for rollout. [HomeLab branch](https://github.com/CadenScharpf/WindowsHomeLab/tree/manimcs-demo-ingress) · [Portfolio branch](https://github.com/CadenScharpf/Portfolio-2.0/tree/manimcs-demo-link)
+
+## Verification
+
+| Check | Result |
+| --- | --- |
+| TypeScript | Build, lint and type checks passed. Vitest passed 17 cases, including PostgreSQL integration and React component tests. |
+| Python | Eight Manim-CS library tests and 23 worker tests passed, including all three MP4s and claims, expiry, cancellation and storage tests. |
+| Browser | All four Chromium scenarios passed. The drag and share scenario also passed twice in isolation. |
+| Compose and nginx | Real render and range smoke checks passed on loopback and through a separate TLS proxy using the staged HomeLab vhost. Gateway tests rejected untrusted address headers. Cache hits survived a web and worker restart. |
+| Development | Vite and nginx both reported readiness in the Docker workspace. The development-only renderer accepted a job. |
+| Companion repositories | Portfolio type checks and production smoke tests passed. The staged HomeLab vhost passed `nginx -t` with a local fixture certificate. |
+| Windows deploy scripts | Pester passed clean checkout, locking, promotion, health-check failure and rollback tests with disposable fixtures. |
 
 ## Benchmark
 
@@ -23,7 +35,7 @@ Tested on an Intel Core i9-12900K in Linux Docker Desktop containers on Windows 
 | Selection | 480p15 | 6 | 6.23 s | 224 MiB | 0.41 MiB | 0.82 MiB |
 | Insertion | 480p15 | 6 | 4.82 s | 218 MiB | 0.71 MiB | 1.45 MiB |
 
-Process memory is the maximum resident set recorded for the render process or its subprocesses. Scratch space was sampled every 100 ms. The [full 36-run record](benchmarks.json) includes versions and inputs. The results support the eight-element maximum and 720p30 default. Production times depend on the deployment host and its load.
+Process memory is the maximum resident set recorded for the render process or its subprocesses. Scratch space was sampled every 100 ms. The [full 36-run record](benchmarks.json) includes versions and inputs. Benchmark renders used library revision `686183b6`. The pinned successor changes only package discovery. The results support the eight-element maximum and 720p30 default. Production times depend on the deployment host and its load.
 
 ## Reproduce examples and benchmarks
 

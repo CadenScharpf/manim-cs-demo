@@ -3,7 +3,7 @@ name = "manimcs-demo-renderer"
 version = "0.1.0"
 requires-python = ">=3.12,<3.13"
 dependencies = [
-  "manimcs @ git+https://github.com/CadenScharpf/manim-cs.git@686183b697088d8e1cfc88dab1b63eef975773ec",
+  "manimcs @ git+https://github.com/CadenScharpf/manim-cs.git@be32596f2b1a1c5e47ed8ca134e639d335fc2c11",
   "psycopg[binary]>=3.2,<4",
 ]
 
