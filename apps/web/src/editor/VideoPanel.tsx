@@ -9,7 +9,14 @@ export function VideoPanel({ video, stale }: { video: Video; stale: boolean }) {
   const name = algorithms[video.input.algorithm].name
   useEffect(() => {
     if (!video.expiresAt) return
-    const timer = window.setTimeout(() => setExpired(true), Math.max(0, Date.parse(video.expiresAt) - Date.now()))
+    const expiresAt = Date.parse(video.expiresAt)
+    let timer: number
+    function checkExpiry() {
+      const remaining = expiresAt - Date.now()
+      if (remaining <= 0) setExpired(true)
+      else timer = window.setTimeout(checkExpiry, Math.min(remaining, 2_000_000_000))
+    }
+    checkExpiry()
     return () => window.clearTimeout(timer)
   }, [video.expiresAt])
 

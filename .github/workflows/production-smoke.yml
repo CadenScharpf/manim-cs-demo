@@ -31,7 +31,7 @@ jobs:
           docker network create manimcs-db-tests
           docker run -d --name manimcs-test-postgres --network manimcs-db-tests \
             -p 127.0.0.1:15439:5432 -e POSTGRES_USER=test -e POSTGRES_PASSWORD=test \
-            -e POSTGRES_DB=manimcs_test --health-cmd 'pg_isready -U test -d manimcs_test' \
+            -e POSTGRES_DB=manimcs_test --health-cmd 'pg_isready -h 127.0.0.1 -U test -d manimcs_test' \
             --health-interval 2s postgres:16-alpine
           for attempt in {1..20}; do
             if [[ $(docker inspect --format '{{.State.Health.Status}}' manimcs-test-postgres) == healthy ]]; then exit 0; fi
@@ -41,6 +41,7 @@ jobs:
       - name: Build and check TypeScript workspace
         run: |
           node scripts/renderer-revision.mjs --check
+          git show --format= --check HEAD
           pnpm lint
           pnpm build
           pnpm typecheck
@@ -56,6 +57,9 @@ jobs:
           docker compose --env-file .env.example up --build -d --wait
           bash scripts/smoke-production.sh http://localhost:18430
           node scripts/check-renders.mjs http://localhost:18430
+          docker compose --env-file .env.example restart web renderer
+          docker compose --env-file .env.example up -d --no-build --wait
+          node scripts/check-renders.mjs http://localhost:18430 --require-cache
           pnpm test:e2e
       - name: Print container logs after a failed check
         if: failure()
@@ -92,4 +96,10 @@ jobs:
         with:
           fetch-depth: 0
       - name: Advance production to the passing commit
-        run: git push origin HEAD:refs/heads/production
+        run: |
+          current=$(git ls-remote --exit-code origin refs/heads/main | cut -f1)
+          if [[ "$current" != "$GITHUB_SHA" ]]; then
+            echo "Main advanced while this commit was testing"
+            exit 0
+          fi
+          git push origin HEAD:refs/heads/production

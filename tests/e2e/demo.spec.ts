@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { randomInt } from 'node:crypto'
 
 test('plays the example, edits and shares an array without submitting', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write'])
@@ -27,7 +28,9 @@ test('plays the example, edits and shares an array without submitting', async ({
     await page.getByRole('button', { name: 'Copy link' }).click()
     await expect(copied.or(shareLink)).toBeVisible({ timeout: 1000 })
   }).toPass({ timeout: 5000 })
-  const shared = await shareLink.count() ? await shareLink.inputValue() : await page.evaluate(() => navigator.clipboard.readText())
+  const shared = await page.evaluate(() =>
+    document.querySelector<HTMLInputElement>('[aria-label="Share link"]')?.value ?? navigator.clipboard.readText(),
+  )
   await page.goto(shared)
   await expect(page.getByRole('textbox', { name: 'Element 3', exact: true })).toHaveValue('17')
   await expect(page.getByText(/Inputs changed/)).toBeVisible()
@@ -37,14 +40,16 @@ test('plays the example, edits and shares an array without submitting', async ({
 })
 
 test('renders custom input, keeps it while editing and downloads the result', async ({ page }) => {
-  await page.goto('/?algorithm=insertion-sort&values=901,102,901,7,3')
+  const base = randomInt(600, 1000)
+  const values = [base, randomInt(200, 500), base, randomInt(0, 100), randomInt(1, 100)]
+  await page.goto('/?algorithm=insertion-sort&values=' + values.join(','))
   await page.getByRole('button', { name: 'Sort', exact: true }).click()
   await expect(page.getByRole('button', { name: 'Cancel render' })).toBeVisible()
   await page.getByRole('textbox', { name: 'Element 1', exact: true }).fill('330')
   const video = page.locator('video')
   await expect(video).toHaveAttribute('src', /^\/videos\//, { timeout: 75_000 })
   await expect.poll(() => video.evaluate(v => v.readyState)).toBeGreaterThan(0)
-  await expect(page.getByText('[901, 102, 901, 7, 3]')).toBeVisible()
+  await expect(page.getByText('[' + values.join(', ') + ']')).toBeVisible()
   await expect(page.getByText(/Inputs changed/)).toBeVisible()
   const downloaded = page.waitForEvent('download')
   await page.getByRole('link', { name: 'Download MP4' }).click()

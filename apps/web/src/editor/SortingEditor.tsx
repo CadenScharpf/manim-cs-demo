@@ -3,6 +3,7 @@ import { arrayMove, rectSortingStrategy, SortableContext, sortableKeyboardCoordi
 import { useForm, useStore } from '@tanstack/react-form'
 import { ArrowUpRight, Check, Link2, Play, Plus, RotateCcw, Shuffle, Trash2 } from 'lucide-react'
 import { useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { algorithmSchema, contract, renderInputSchema, type Algorithm } from '@demo/contracts'
 import { algorithms, configurationUrl, exampleInput, numberFromTile } from './algorithms'
 import { Tile } from './Tile'
@@ -76,8 +77,15 @@ export function SortingEditor({ initial, sharedLinkInvalid }: {
 
   function removeElement(index: number) {
     const next = tiles.filter((_, position) => position !== index)
-    setTiles(next)
-    focus(next[Math.min(index, next.length - 1)]?.id ?? 'add-element')
+    function update() {
+      setTiles(next)
+      focus(next[Math.min(index, next.length - 1)]?.id ?? 'add-element')
+    }
+    if (document.startViewTransition && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.startViewTransition(() => flushSync(update))
+    } else {
+      update()
+    }
   }
 
   function moveElement(from: number, to: number) {

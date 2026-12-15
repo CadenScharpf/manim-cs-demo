@@ -49,4 +49,15 @@ describe('array editor', () => {
     expect(screen.getByRole('region', { name: 'Animation' }).querySelector('video')?.getAttribute('src'))
       .toBe('/examples/insertion-sort.mp4')
   })
+
+  it('keeps a pending submission active while the example is restored', async () => {
+    const fetch = vi.fn(() => new Promise<Response>(() => {}))
+    vi.stubGlobal('fetch', fetch)
+    const user = editor()
+    await user.click(screen.getByRole('button', { name: 'Sort' }))
+    expect(fetch).toHaveBeenCalledTimes(1)
+    await user.click(screen.getByRole('button', { name: 'Use example' }))
+    expect((screen.getByRole('button', { name: 'Submitting…' }) as HTMLButtonElement).disabled).toBe(true)
+    expect(fetch).toHaveBeenCalledTimes(1)
+  })
 })

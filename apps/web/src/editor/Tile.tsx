@@ -21,7 +21,7 @@ export function Tile({ id, index, count, value, onChange, onBlur, remove, move }
   return <li
     ref={sortable.setNodeRef}
     className={'tile' + (sortable.isDragging ? ' dragging' : '') + (invalid ? ' invalid' : '')}
-    style={{ transform: CSS.Transform.toString(sortable.transform), transition: sortable.transition }}
+    style={{ transform: CSS.Transform.toString(sortable.transform), transition: sortable.transition, viewTransitionName: id }}
   >
     <div className="tile-top">
       <button className="tile-icon grip" type="button" ref={sortable.setActivatorNodeRef}

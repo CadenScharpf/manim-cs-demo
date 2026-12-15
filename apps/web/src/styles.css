@@ -97,6 +97,7 @@ button:disabled { cursor: default; opacity: .48; }
 @media (prefers-reduced-motion: no-preference) {
   .button { transition: border-color .15s, background-color .15s, color .15s; }
   .tile { animation: tile-appear .17s ease-out; }
+  ::view-transition-group(*) { animation-duration: .16s; }
   @keyframes tile-appear { from { opacity: .55; } to { opacity: 1; } }
 }
 @media (prefers-reduced-motion: reduce) { .tile { transition: none !important; } }

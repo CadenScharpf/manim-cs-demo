@@ -61,7 +61,7 @@ export function useRender(initial: Video) {
   }, [data, input])
 
   function loadExample(example: Video) {
-    if (!data || !isPending(data.state)) {
+    if (!generate.isPending && (!data || !isPending(data.state))) {
       setSubmission(undefined)
       generate.reset()
       cancel.reset()

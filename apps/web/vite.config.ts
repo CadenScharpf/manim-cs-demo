@@ -5,6 +5,6 @@ import { nitro } from 'nitro/vite'
 import { defineConfig } from 'vite'
 
 export default defineConfig({
-  server: { host: '0.0.0.0', port: 3000, strictPort: true },
+  server: { host: '0.0.0.0', port: 3000, strictPort: true, allowedHosts: ['gateway'] },
   plugins: [tailwind(), tanstackStart(), react(), nitro({ preset: 'node-server' })],
 })

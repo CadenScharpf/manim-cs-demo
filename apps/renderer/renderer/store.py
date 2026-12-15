@@ -2,7 +2,8 @@ from contextlib import contextmanager
 import os
 from pathlib import Path
 import shutil
-from uuid import uuid4
+from socket import gethostname
+from uuid import NAMESPACE_DNS, uuid4, uuid5
 
 import psycopg
 from psycopg.rows import dict_row
@@ -13,7 +14,7 @@ from .settings import Settings
 class Store:
     def __init__(self, settings: Settings):
         self.settings = settings
-        self.worker_id = uuid4()
+        self.worker_id = uuid5(NAMESPACE_DNS, gethostname())
         self.conn = psycopg.connect(
             settings.database, autocommit=True, row_factory=dict_row, connect_timeout=5,
             options="-c statement_timeout=5000 -c lock_timeout=2500",

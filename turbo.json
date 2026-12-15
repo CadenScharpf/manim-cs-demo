@@ -19,6 +19,7 @@
       "passThroughEnv": [
         "DATABASE_URL",
         "APP_ORIGIN",
+        "APP_ENV",
         "MEDIA_ROOT",
         "RENDERER_REVISION",
         "RENDER_PROFILE",
@@ -28,7 +29,9 @@
         "OUTSTANDING_PER_IP",
         "TRUST_GATEWAY",
         "MOCK_RENDERER",
-        "WORKER_HEARTBEAT_SECONDS"
+        "WORKER_HEARTBEAT_SECONDS",
+        "VIDEO_STORAGE_BYTES",
+        "JOB_RESERVE_BYTES"
       ]
     }
   }
