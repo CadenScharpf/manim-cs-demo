@@ -1,0 +1,15 @@
+services:
+  gateway:
+    ports: !reset []
+    networks: !override
+      appnet:
+      ingress:
+        aliases: [manimcs-gateway]
+    environment:
+      GATEWAY_CLIENT: $$http_x_manim_client
+      GATEWAY_SCHEME: https
+
+networks:
+  ingress:
+    external: true
+    name: ${INGRESS_NETWORK:-homelab-ingress}

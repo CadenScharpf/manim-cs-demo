@@ -1,0 +1,14 @@
+.git
+**/node_modules
+**/.pnpm-store
+**/.turbo
+**/.output
+**/.nitro
+**/.venv
+**/__pycache__
+**/.pytest_cache
+.env*
+.deploy
+test-results
+playwright-report
+benchmarks-local

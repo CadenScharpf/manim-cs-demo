@@ -1,0 +1,38 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Dev:Run",
+      "type": "process",
+      "command": "pnpm",
+      "args": [
+        "dev"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Dev:Check apps",
+      "type": "process",
+      "command": "node",
+      "args": [
+        "scripts/check-dev.mjs",
+        "apps"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Dev:Check nginx",
+      "type": "process",
+      "command": "node",
+      "args": [
+        "scripts/check-dev.mjs",
+        "gateway"
+      ],
+      "problemMatcher": []
+    }
+  ]
+}

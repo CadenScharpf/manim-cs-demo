@@ -1,0 +1,144 @@
+x-runtime: &runtime
+  APP_ORIGIN: ${APP_ORIGIN:-http://localhost:18430}
+  APP_ENV: production
+  MEDIA_ROOT: /media
+  VIDEO_STORAGE_BYTES: ${VIDEO_STORAGE_BYTES:-5000000000}
+  JOB_RESERVE_BYTES: ${JOB_RESERVE_BYTES:-256000000}
+  WORKER_HEARTBEAT_SECONDS: ${WORKER_HEARTBEAT_SECONDS:-15}
+
+services:
+  gateway:
+    build:
+      context: .
+      target: gateway
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${PORT:-18430}:80"
+    environment:
+      MANIMCS_UPSTREAM: web:3000
+      GATEWAY_CLIENT: $$remote_addr
+      GATEWAY_SCHEME: $$scheme
+      NGINX_ENVSUBST_FILTER: "^(MANIMCS_UPSTREAM|GATEWAY_CLIENT|GATEWAY_SCHEME)$"
+    networks: [edge, appnet]
+    volumes:
+      - media:/media:ro
+    depends_on:
+      web:
+        condition: service_healthy
+
+  web:
+    build:
+      context: .
+      target: runtime
+    restart: unless-stopped
+    init: true
+    environment:
+      <<: *runtime
+      DATABASE_URL: postgresql://manimcs_web:${WEB_DB_PASSWORD:?Set WEB_DB_PASSWORD}@postgres:5432/${POSTGRES_DB:-manimcs}
+      IP_HASH_SECRET: ${IP_HASH_SECRET:?Set IP_HASH_SECRET}
+      TRUST_GATEWAY: "1"
+      RENDER_PROFILE: ${RENDER_PROFILE:-hd}
+      PENDING_LIMIT: ${PENDING_LIMIT:-10}
+      RENDERS_PER_IP: ${RENDERS_PER_IP:-5}
+      OUTSTANDING_PER_IP: ${OUTSTANDING_PER_IP:-1}
+    volumes:
+      - media:/media:ro
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      media-init:
+        condition: service_completed_successfully
+    networks: [appnet, dbnet]
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:3000/api/health/live').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+      start_period: 5s
+
+  migrate:
+    build:
+      context: .
+      target: migrate
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-manimcs_admin}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-manimcs}
+      WEB_DB_PASSWORD: ${WEB_DB_PASSWORD:?Set WEB_DB_PASSWORD}
+      WORKER_DB_PASSWORD: ${WORKER_DB_PASSWORD:?Set WORKER_DB_PASSWORD}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks: [dbnet]
+
+  media-init:
+    image: alpine:3.22
+    network_mode: none
+    volumes:
+      - media:/media
+    entrypoint:
+      - sh
+      - -ec
+      - |
+        mkdir -p /media/jobs /media/published
+        chown 10001:10001 /media/jobs /media/published
+        chmod 700 /media/jobs
+        chmod 755 /media/published
+
+  renderer:
+    build:
+      context: .
+      dockerfile: apps/renderer/Dockerfile
+      target: runtime
+    restart: unless-stopped
+    init: true
+    cpus: ${WORKER_CPUS:-2}
+    mem_limit: ${WORKER_MEMORY:-2g}
+    pids_limit: 128
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    environment:
+      <<: *runtime
+      DATABASE_URL: postgresql://manimcs_worker:${WORKER_DB_PASSWORD:?Set WORKER_DB_PASSWORD}@postgres:5432/${POSTGRES_DB:-manimcs}
+      RENDER_CONCURRENCY: ${RENDER_CONCURRENCY:-1}
+      RENDER_TIMEOUT_SECONDS: ${RENDER_TIMEOUT_SECONDS:-180}
+      VIDEO_TTL_HOURS: ${VIDEO_TTL_HOURS:-24}
+    networks: [dbnet]
+    volumes:
+      - media:/media
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      media-init:
+        condition: service_completed_successfully
+    healthcheck:
+      test: [CMD, python, -m, renderer.health]
+      interval: 5s
+      timeout: 4s
+      start_period: 5s
+      retries: 12
+
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-manimcs}
+      POSTGRES_USER: ${POSTGRES_USER:-manimcs_admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+    volumes:
+      - database:/var/lib/postgresql/data
+    networks: [dbnet]
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 3s
+      timeout: 3s
+      retries: 15
+
+networks:
+  edge:
+  appnet:
+    internal: true
+  dbnet:
+    internal: true
+
+volumes:
+  database:
+  media:

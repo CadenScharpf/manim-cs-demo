@@ -1,0 +1,72 @@
+map $http_upgrade $manimcs_connection {
+    default upgrade;
+    '' close;
+}
+
+map $uri $render_api_key {
+    default "";
+    ~^/api/v1/ ${GATEWAY_CLIENT};
+}
+limit_req_zone $render_api_key zone=manimcs_api:1m rate=8r/s;
+
+server {
+    listen 80 default_server;
+    server_name _;
+    resolver 127.0.0.11 ipv6=off valid=5s;
+    set $manimcs_upstream http://${MANIMCS_UPSTREAM};
+    server_tokens off;
+    access_log off;
+
+    location ^~ /api/internal/ {
+        return 404;
+    }
+
+    location ^~ /examples/ {
+        alias /srv/examples/;
+        autoindex off;
+        add_header Cache-Control "public, max-age=3600";
+    }
+
+    location ~ "^/videos/(?<media_id>[a-f0-9-]{36})\.mp4$" {
+        auth_request /_check_video;
+        error_page 403 =404 /_video_missing;
+        alias /media/published/$media_id.mp4;
+        types { video/mp4 mp4; }
+        add_header Cache-Control "private, no-store" always;
+        add_header X-Content-Type-Options nosniff always;
+        max_ranges 1;
+    }
+
+    location /videos/ {
+        return 404;
+    }
+
+    location = /_video_missing {
+        internal;
+        return 404;
+    }
+
+    location = /_check_video {
+        internal;
+        proxy_pass $manimcs_upstream/api/internal/media;
+        proxy_method GET;
+        proxy_pass_request_body off;
+        proxy_set_header Content-Length "";
+        proxy_set_header X-Manim-Asset $media_id;
+    }
+
+    location / {
+        limit_req zone=manimcs_api burst=30 nodelay;
+        limit_req_status 429;
+        client_max_body_size 1k;
+        proxy_pass $manimcs_upstream;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection $manimcs_connection;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Host $host;
+        proxy_set_header X-Forwarded-For ${GATEWAY_CLIENT};
+        proxy_set_header X-Forwarded-Proto ${GATEWAY_SCHEME};
+        proxy_set_header X-Manim-Client ${GATEWAY_CLIENT};
+    }
+}

@@ -1,0 +1,22 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "pwa-chrome",
+      "request": "launch",
+      "name": "Debug through nginx",
+      "url": "http://localhost:18430/",
+      "webRoot": "${workspaceFolder}/apps/web",
+      "sourceMapPathOverrides": {
+        "vite:///*": "${webRoot}/*"
+      }
+    },
+    {
+      "type": "node-terminal",
+      "request": "launch",
+      "name": "Debug TanStack Start",
+      "command": "pnpm dev",
+      "cwd": "${workspaceFolder}"
+    }
+  ]
+}

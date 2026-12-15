@@ -1,0 +1,747 @@
+{
+  "python": "3.12.16",
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.36",
+  "manim": "0.22.1",
+  "manimcs": "0.5.0",
+  "ffmpeg": "ffmpeg version 5.1.9-0+deb12u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "runs": [
+    {
+      "algorithm": "bubble-sort",
+      "profile": "hd",
+      "case": "minimum",
+      "values": [
+        999,
+        0
+      ],
+      "run": 1,
+      "duration": 2.634,
+      "bytes": 72752,
+      "seconds": 2.632,
+      "peak_rss_kib": 316020,
+      "scratch_peak_bytes": 119088,
+      "wall_seconds": 2.908
+    },
+    {
+      "algorithm": "bubble-sort",
+      "profile": "hd",
+      "case": "example",
+      "values": [
+        42,
+        17,
+        8,
+        31,
+        12
+      ],
+      "run": 1,
+      "duration": 7.734,
+      "bytes": 316452,
+      "seconds": 4.293,
+      "peak_rss_kib": 303708,
+      "scratch_peak_bytes": 391164,
+      "wall_seconds": 4.617
+    },
+    {
+      "algorithm": "bubble-sort",
+      "profile": "hd",
+      "case": "reverse",
+      "values": [
+        999,
+        881,
+        765,
+        654,
+        543,
+        432,
+        321,
+        210
+      ],
+      "run": 1,
+      "duration": 21.234,
+      "bytes": 1181041,
+      "seconds": 7.945,
+      "peak_rss_kib": 335548,
+      "scratch_peak_bytes": 2139708,
+      "wall_seconds": 8.237
+    },
+    {
+      "algorithm": "bubble-sort",
+      "profile": "hd",
+      "case": "reverse",
+      "values": [
+        999,
+        881,
+        765,
+        654,
+        543,
+        432,
+        321,
+        210
+      ],
+      "run": 2,
+      "duration": 21.234,
+      "bytes": 1181041,
+      "seconds": 7.925,
+      "peak_rss_kib": 304900,
+      "scratch_peak_bytes": 2534836,
+      "wall_seconds": 8.235
+    },
+    {
+      "algorithm": "bubble-sort",
+      "profile": "hd",
+      "case": "equal",
+      "values": [
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500
+      ],
+      "run": 1,
+      "duration": 4.434,
+      "bytes": 240788,
+      "seconds": 3.136,
+      "peak_rss_kib": 304344,
+      "scratch_peak_bytes": 491215,
+      "wall_seconds": 3.409
+    },
+    {
+      "algorithm": "bubble-sort",
+      "profile": "hd",
+      "case": "duplicates",
+      "values": [
+        999,
+        0,
+        789,
+        999,
+        0,
+        789,
+        1,
+        1
+      ],
+      "run": 1,
+      "duration": 15.234,
+      "bytes": 780999,
+      "seconds": 6.046,
+      "peak_rss_kib": 315020,
+      "scratch_peak_bytes": 1587667,
+      "wall_seconds": 6.323
+    },
+    {
+      "algorithm": "selection-sort",
+      "profile": "hd",
+      "case": "minimum",
+      "values": [
+        999,
+        0
+      ],
+      "run": 1,
+      "duration": 2.634,
+      "bytes": 76027,
+      "seconds": 2.563,
+      "peak_rss_kib": 315652,
+      "scratch_peak_bytes": 121264,
+      "wall_seconds": 2.807
+    },
+    {
+      "algorithm": "selection-sort",
+      "profile": "hd",
+      "case": "example",
+      "values": [
+        42,
+        17,
+        8,
+        31,
+        12
+      ],
+      "run": 1,
+      "duration": 6.134,
+      "bytes": 259466,
+      "seconds": 3.751,
+      "peak_rss_kib": 306196,
+      "scratch_peak_bytes": 530011,
+      "wall_seconds": 4.013
+    },
+    {
+      "algorithm": "selection-sort",
+      "profile": "hd",
+      "case": "reverse",
+      "values": [
+        999,
+        881,
+        765,
+        654,
+        543,
+        432,
+        321,
+        210
+      ],
+      "run": 1,
+      "duration": 11.634,
+      "bytes": 669378,
+      "seconds": 5.522,
+      "peak_rss_kib": 305344,
+      "scratch_peak_bytes": 1478177,
+      "wall_seconds": 5.728
+    },
+    {
+      "algorithm": "selection-sort",
+      "profile": "hd",
+      "case": "reverse",
+      "values": [
+        999,
+        881,
+        765,
+        654,
+        543,
+        432,
+        321,
+        210
+      ],
+      "run": 2,
+      "duration": 11.634,
+      "bytes": 669378,
+      "seconds": 5.288,
+      "peak_rss_kib": 303040,
+      "scratch_peak_bytes": 800894,
+      "wall_seconds": 5.521
+    },
+    {
+      "algorithm": "selection-sort",
+      "profile": "hd",
+      "case": "equal",
+      "values": [
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500
+      ],
+      "run": 1,
+      "duration": 10.034,
+      "bytes": 573020,
+      "seconds": 4.753,
+      "peak_rss_kib": 359256,
+      "scratch_peak_bytes": 1165888,
+      "wall_seconds": 5.018
+    },
+    {
+      "algorithm": "selection-sort",
+      "profile": "hd",
+      "case": "duplicates",
+      "values": [
+        999,
+        0,
+        789,
+        999,
+        0,
+        789,
+        1,
+        1
+      ],
+      "run": 1,
+      "duration": 12.434,
+      "bytes": 662871,
+      "seconds": 5.306,
+      "peak_rss_kib": 315544,
+      "scratch_peak_bytes": 786957,
+      "wall_seconds": 5.52
+    },
+    {
+      "algorithm": "insertion-sort",
+      "profile": "hd",
+      "case": "minimum",
+      "values": [
+        999,
+        0
+      ],
+      "run": 1,
+      "duration": 2.634,
+      "bytes": 74424,
+      "seconds": 2.648,
+      "peak_rss_kib": 314032,
+      "scratch_peak_bytes": 153112,
+      "wall_seconds": 2.908
+    },
+    {
+      "algorithm": "insertion-sort",
+      "profile": "hd",
+      "case": "example",
+      "values": [
+        42,
+        17,
+        8,
+        31,
+        12
+      ],
+      "run": 1,
+      "duration": 7.467,
+      "bytes": 311312,
+      "seconds": 3.88,
+      "peak_rss_kib": 325252,
+      "scratch_peak_bytes": 391938,
+      "wall_seconds": 4.124
+    },
+    {
+      "algorithm": "insertion-sort",
+      "profile": "hd",
+      "case": "reverse",
+      "values": [
+        999,
+        881,
+        765,
+        654,
+        543,
+        432,
+        321,
+        210
+      ],
+      "run": 1,
+      "duration": 21.234,
+      "bytes": 1200167,
+      "seconds": 7.823,
+      "peak_rss_kib": 326832,
+      "scratch_peak_bytes": 1372658,
+      "wall_seconds": 8.034
+    },
+    {
+      "algorithm": "insertion-sort",
+      "profile": "hd",
+      "case": "reverse",
+      "values": [
+        999,
+        881,
+        765,
+        654,
+        543,
+        432,
+        321,
+        210
+      ],
+      "run": 2,
+      "duration": 21.234,
+      "bytes": 1200167,
+      "seconds": 7.878,
+      "peak_rss_kib": 342732,
+      "scratch_peak_bytes": 2433790,
+      "wall_seconds": 8.133
+    },
+    {
+      "algorithm": "insertion-sort",
+      "profile": "hd",
+      "case": "equal",
+      "values": [
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500
+      ],
+      "run": 1,
+      "duration": 4.434,
+      "bytes": 245356,
+      "seconds": 3.103,
+      "peak_rss_kib": 311472,
+      "scratch_peak_bytes": 298715,
+      "wall_seconds": 3.41
+    },
+    {
+      "algorithm": "insertion-sort",
+      "profile": "hd",
+      "case": "duplicates",
+      "values": [
+        999,
+        0,
+        789,
+        999,
+        0,
+        789,
+        1,
+        1
+      ],
+      "run": 1,
+      "duration": 14.167,
+      "bytes": 738818,
+      "seconds": 5.831,
+      "peak_rss_kib": 304936,
+      "scratch_peak_bytes": 1605500,
+      "wall_seconds": 6.129
+    },
+    {
+      "algorithm": "bubble-sort",
+      "profile": "sd",
+      "case": "minimum",
+      "values": [
+        999,
+        0
+      ],
+      "run": 1,
+      "duration": 2.534,
+      "bytes": 43112,
+      "seconds": 2.176,
+      "peak_rss_kib": 200800,
+      "scratch_peak_bytes": 82801,
+      "wall_seconds": 2.406
+    },
+    {
+      "algorithm": "bubble-sort",
+      "profile": "sd",
+      "case": "example",
+      "values": [
+        42,
+        17,
+        8,
+        31,
+        12
+      ],
+      "run": 1,
+      "duration": 7.534,
+      "bytes": 195761,
+      "seconds": 2.69,
+      "peak_rss_kib": 215456,
+      "scratch_peak_bytes": 277662,
+      "wall_seconds": 2.908
+    },
+    {
+      "algorithm": "bubble-sort",
+      "profile": "sd",
+      "case": "reverse",
+      "values": [
+        999,
+        881,
+        765,
+        654,
+        543,
+        432,
+        321,
+        210
+      ],
+      "run": 1,
+      "duration": 20.934,
+      "bytes": 737115,
+      "seconds": 4.391,
+      "peak_rss_kib": 219632,
+      "scratch_peak_bytes": 887187,
+      "wall_seconds": 4.716
+    },
+    {
+      "algorithm": "bubble-sort",
+      "profile": "sd",
+      "case": "reverse",
+      "values": [
+        999,
+        881,
+        765,
+        654,
+        543,
+        432,
+        321,
+        210
+      ],
+      "run": 2,
+      "duration": 20.934,
+      "bytes": 737115,
+      "seconds": 4.331,
+      "peak_rss_kib": 215812,
+      "scratch_peak_bytes": 1433408,
+      "wall_seconds": 4.616
+    },
+    {
+      "algorithm": "bubble-sort",
+      "profile": "sd",
+      "case": "equal",
+      "values": [
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500
+      ],
+      "run": 1,
+      "duration": 4.134,
+      "bytes": 155294,
+      "seconds": 2.434,
+      "peak_rss_kib": 211704,
+      "scratch_peak_bytes": 230527,
+      "wall_seconds": 2.707
+    },
+    {
+      "algorithm": "bubble-sort",
+      "profile": "sd",
+      "case": "duplicates",
+      "values": [
+        999,
+        0,
+        789,
+        999,
+        0,
+        789,
+        1,
+        1
+      ],
+      "run": 1,
+      "duration": 14.934,
+      "bytes": 484542,
+      "seconds": 3.928,
+      "peak_rss_kib": 219088,
+      "scratch_peak_bytes": 879155,
+      "wall_seconds": 4.215
+    },
+    {
+      "algorithm": "selection-sort",
+      "profile": "sd",
+      "case": "minimum",
+      "values": [
+        999,
+        0
+      ],
+      "run": 1,
+      "duration": 2.534,
+      "bytes": 44884,
+      "seconds": 2.382,
+      "peak_rss_kib": 229040,
+      "scratch_peak_bytes": 111401,
+      "wall_seconds": 2.809
+    },
+    {
+      "algorithm": "selection-sort",
+      "profile": "sd",
+      "case": "example",
+      "values": [
+        42,
+        17,
+        8,
+        31,
+        12
+      ],
+      "run": 1,
+      "duration": 5.934,
+      "bytes": 162142,
+      "seconds": 5.58,
+      "peak_rss_kib": 214516,
+      "scratch_peak_bytes": 248209,
+      "wall_seconds": 6.23
+    },
+    {
+      "algorithm": "selection-sort",
+      "profile": "sd",
+      "case": "reverse",
+      "values": [
+        999,
+        881,
+        765,
+        654,
+        543,
+        432,
+        321,
+        210
+      ],
+      "run": 1,
+      "duration": 11.334,
+      "bytes": 428526,
+      "seconds": 3.956,
+      "peak_rss_kib": 212424,
+      "scratch_peak_bytes": 829222,
+      "wall_seconds": 4.316
+    },
+    {
+      "algorithm": "selection-sort",
+      "profile": "sd",
+      "case": "reverse",
+      "values": [
+        999,
+        881,
+        765,
+        654,
+        543,
+        432,
+        321,
+        210
+      ],
+      "run": 2,
+      "duration": 11.334,
+      "bytes": 428526,
+      "seconds": 3.671,
+      "peak_rss_kib": 228656,
+      "scratch_peak_bytes": 567078,
+      "wall_seconds": 4.017
+    },
+    {
+      "algorithm": "selection-sort",
+      "profile": "sd",
+      "case": "equal",
+      "values": [
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500
+      ],
+      "run": 1,
+      "duration": 9.734,
+      "bytes": 376354,
+      "seconds": 3.424,
+      "peak_rss_kib": 195456,
+      "scratch_peak_bytes": 485702,
+      "wall_seconds": 3.812
+    },
+    {
+      "algorithm": "selection-sort",
+      "profile": "sd",
+      "case": "duplicates",
+      "values": [
+        999,
+        0,
+        789,
+        999,
+        0,
+        789,
+        1,
+        1
+      ],
+      "run": 1,
+      "duration": 12.134,
+      "bytes": 417390,
+      "seconds": 3.336,
+      "peak_rss_kib": 210452,
+      "scratch_peak_bytes": 857536,
+      "wall_seconds": 3.611
+    },
+    {
+      "algorithm": "insertion-sort",
+      "profile": "sd",
+      "case": "minimum",
+      "values": [
+        999,
+        0
+      ],
+      "run": 1,
+      "duration": 2.534,
+      "bytes": 43662,
+      "seconds": 2.284,
+      "peak_rss_kib": 214936,
+      "scratch_peak_bytes": 104538,
+      "wall_seconds": 2.506
+    },
+    {
+      "algorithm": "insertion-sort",
+      "profile": "sd",
+      "case": "example",
+      "values": [
+        42,
+        17,
+        8,
+        31,
+        12
+      ],
+      "run": 1,
+      "duration": 7.267,
+      "bytes": 191005,
+      "seconds": 2.75,
+      "peak_rss_kib": 210548,
+      "scratch_peak_bytes": 394547,
+      "wall_seconds": 3.008
+    },
+    {
+      "algorithm": "insertion-sort",
+      "profile": "sd",
+      "case": "reverse",
+      "values": [
+        999,
+        881,
+        765,
+        654,
+        543,
+        432,
+        321,
+        210
+      ],
+      "run": 1,
+      "duration": 20.934,
+      "bytes": 745091,
+      "seconds": 4.555,
+      "peak_rss_kib": 223456,
+      "scratch_peak_bytes": 1523638,
+      "wall_seconds": 4.818
+    },
+    {
+      "algorithm": "insertion-sort",
+      "profile": "sd",
+      "case": "reverse",
+      "values": [
+        999,
+        881,
+        765,
+        654,
+        543,
+        432,
+        321,
+        210
+      ],
+      "run": 2,
+      "duration": 20.934,
+      "bytes": 745091,
+      "seconds": 4.524,
+      "peak_rss_kib": 213416,
+      "scratch_peak_bytes": 1441640,
+      "wall_seconds": 4.818
+    },
+    {
+      "algorithm": "insertion-sort",
+      "profile": "sd",
+      "case": "equal",
+      "values": [
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500,
+        500
+      ],
+      "run": 1,
+      "duration": 4.134,
+      "bytes": 157506,
+      "seconds": 2.498,
+      "peak_rss_kib": 220644,
+      "scratch_peak_bytes": 396556,
+      "wall_seconds": 2.808
+    },
+    {
+      "algorithm": "insertion-sort",
+      "profile": "sd",
+      "case": "duplicates",
+      "values": [
+        999,
+        0,
+        789,
+        999,
+        0,
+        789,
+        1,
+        1
+      ],
+      "run": 1,
+      "duration": 13.867,
+      "bytes": 453979,
+      "seconds": 3.406,
+      "peak_rss_kib": 203996,
+      "scratch_peak_bytes": 1035698,
+      "wall_seconds": 3.711
+    }
+  ]
+}

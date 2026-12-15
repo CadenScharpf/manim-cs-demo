@@ -1,10 +1,10 @@
 # Manim-CS Demo implementation specification
 
-Review draft · December 15, 2026 · [Project index](../README.md)
+Approved design · December 15, 2026 · [Project index](../README.md)
 
 Build a public demo that shows what the original Python library can do. A visitor arriving from the portfolio can play an example immediately, change the array, press **Sort**, then watch or download the generated animation. The site requires no account.
 
-The numbered decisions record the design interview. Q36 and Q38 include the latest changes. The [render contract](rendering.md) and [delivery plan](delivery.md) propose implementation details for review. Limits remain configurable until measured.
+The numbered decisions record the design interview. Q36 and Q38 include the latest changes. The [render contract](rendering.md) and [delivery plan](delivery.md) describe the design. The [implementation report](report.md) records the results and measurements.
 
 ## Source projects and constraints
 
@@ -46,7 +46,7 @@ flowchart LR
 
 - **Q8 — Algorithms.** Launch Bubble, Selection and Insertion after real render tests. A registry maps stable slugs to labels, descriptions, complexity, pseudocode, source links and sample assets. Validate parity against the Python allowlist.
 - **Q9 — Input.** Accept 2–8 integers inclusive from 0 to 999, including duplicates. Reject fractions, negatives, empty entries and coercion of invalid values. Test visual fit and runtime before confirming eight.
-- **Q10 — Layout.** Preserve the numbered tile interaction with the portfolio's visual identity. Place algorithm selection, count, editor and Sort above the player. Keep the result and download on this page.
+- **Q10 — Layout.** Preserve the numbered tile interaction with the portfolio's visual identity. Place the editor beside the player on wide screens and above it on mobile. Keep the result and download on this page.
 - **Q11 — Teaching.** Show a short explanation, time and auxiliary space complexity and a direct source link. Verify complexity against the implemented variant, including early termination behavior. Distinguish algorithm space from animation overhead.
 - **Q12 — First visit.** Prepopulate Bubble Sort with a curated example such as [42, 17, 8, 31, 12] and a matching prerendered video. Prepare examples for all three algorithms. Loading the page consumes no render quota.
 - **Q13 — Reuse.** Deduplicate identical ordered inputs, algorithm, quality and renderer version, including jobs already in progress.

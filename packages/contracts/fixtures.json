@@ -1,0 +1,107 @@
+{
+  "valid": [
+    {
+      "algorithm": "bubble-sort",
+      "values": [
+        0,
+        999
+      ]
+    },
+    {
+      "algorithm": "selection-sort",
+      "values": [
+        0,
+        0,
+        1,
+        1,
+        999,
+        999,
+        9,
+        2
+      ]
+    },
+    {
+      "algorithm": "insertion-sort",
+      "values": [
+        11,
+        4,
+        11
+      ]
+    }
+  ],
+  "invalid": [
+    null,
+    [],
+    {},
+    {
+      "algorithm": "merge-sort",
+      "values": [
+        2,
+        1
+      ]
+    },
+    {
+      "algorithm": "bubble-sort",
+      "values": [
+        1
+      ]
+    },
+    {
+      "algorithm": "bubble-sort",
+      "values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "algorithm": "selection-sort",
+      "values": [
+        true,
+        1
+      ]
+    },
+    {
+      "algorithm": "selection-sort",
+      "values": [
+        -1,
+        2
+      ]
+    },
+    {
+      "algorithm": "selection-sort",
+      "values": [
+        1000,
+        2
+      ]
+    },
+    {
+      "algorithm": "selection-sort",
+      "values": [
+        "2",
+        1
+      ]
+    },
+    {
+      "algorithm": "insertion-sort",
+      "values": [
+        2.5,
+        0
+      ]
+    },
+    {
+      "algorithm": "insertion-sort",
+      "values": [
+        2,
+        0
+      ],
+      "output": "file"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Rendering contract and data model
 
-[Specification](specification.md) · Proposed technical details for the agreed behavior
+[Specification](specification.md) · Technical details for the agreed behavior
 
 ## HTTP contract
 
@@ -45,9 +45,9 @@ Drizzle migrations are the sole schema authority. Give worker and web processes 
 | --- | --- |
 | render_jobs | UUID, cache key, versioned payload, profile, renderer revision, state, creation/start/finish timestamps, claim token, lease deadline, cancellation flag, safe failure code. Index by state and enqueue time. |
 | render_requests | UUID, job ID, hashed session identifier, quota identifier, created and cancelled timestamps. Each active request counts as one interested party. |
-| render_assets | UUID, job ID, unique relative storage key, byte count, published time, expiry and curated flag. Curated assets survive cleanup. |
+| render_assets | UUID, job ID, byte count, published time and expiry. The UUID is the storage filename. Curated examples ship as static files outside the cache. |
 | quota_events | Keyed digest of trusted client address and event time. Index for rolling-window counts and prune after the required window. |
-| worker_heartbeats | Worker ID, capacity, last heartbeat and current claim. Use for readiness and stale-lease recovery. |
+| worker_heartbeats | Worker ID, last heartbeat and renderer revision. Use for readiness. Claim tokens and deadlines live on jobs. |
 
 ## Job lifecycle
 
@@ -62,4 +62,4 @@ Drizzle migrations are the sole schema authority. Give worker and web processes 
 
 ## Operational signals
 
-Log job and request IDs, queue wait, duration, profile, cache outcome, output size and stable failure category. Track queue depth, worker heartbeat age, render failures, timeouts and disk usage. Provide scripts to inspect status, reconcile storage and run cleanup in dry-run mode. Keep operational details private.
+Log job and request IDs, queue wait, duration, profile, cache outcome, output size and stable failure category. nginx limits bursts to the render API while cached results stay exempt from render quotas. The worker's status and cleanup commands report queue depth, worker heartbeat age and disk usage. Use cleanup in dry-run mode to preview reconciliation.

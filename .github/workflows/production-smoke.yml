@@ -1,0 +1,95 @@
+name: Test and promote
+on:
+  push:
+    branches-ignore: [production]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      TEST_DATABASE_URL: postgresql://test:test@127.0.0.1:15439/manimcs_test
+      RENDERS_PER_IP: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Install workspace
+        run: |
+          npm install --global pnpm@11.25.0
+          pnpm install --frozen-lockfile
+          pnpm exec playwright install --with-deps chromium
+      - name: Start disposable integration database
+        run: |
+          docker network create manimcs-db-tests
+          docker run -d --name manimcs-test-postgres --network manimcs-db-tests \
+            -p 127.0.0.1:15439:5432 -e POSTGRES_USER=test -e POSTGRES_PASSWORD=test \
+            -e POSTGRES_DB=manimcs_test --health-cmd 'pg_isready -U test -d manimcs_test' \
+            --health-interval 2s postgres:16-alpine
+          for attempt in {1..20}; do
+            if [[ $(docker inspect --format '{{.State.Health.Status}}' manimcs-test-postgres) == healthy ]]; then exit 0; fi
+            sleep 2
+          done
+          exit 1
+      - name: Build and check TypeScript workspace
+        run: |
+          node scripts/renderer-revision.mjs --check
+          pnpm lint
+          pnpm build
+          pnpm typecheck
+          pnpm test
+      - name: Test renderer against PostgreSQL and render real videos
+        run: |
+          docker build --target test -t manimcs-renderer-test -f apps/renderer/Dockerfile .
+          docker run --rm --network manimcs-db-tests --cpus 2 --memory 2g \
+            -e TEST_DATABASE_URL=postgresql://test:test@manimcs-test-postgres:5432/manimcs_test \
+            manimcs-renderer-test
+      - name: Verify production Compose and play videos in Chromium
+        run: |
+          docker compose --env-file .env.example up --build -d --wait
+          bash scripts/smoke-production.sh http://localhost:18430
+          node scripts/check-renders.mjs http://localhost:18430
+          pnpm test:e2e
+      - name: Print container logs after a failed check
+        if: failure()
+        run: docker compose --env-file .env.example logs --no-color
+      - uses: actions/upload-artifact@v6
+        if: failure()
+        with:
+          name: browser-test-results
+          path: test-results
+          if-no-files-found: ignore
+      - name: Tear down disposable Compose stack
+        if: always()
+        run: docker compose --env-file .env.example down --volumes
+
+  deployment-tests:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Test deployment and rollback
+        shell: powershell
+        run: Invoke-Pester -Path ./scripts/tests/deploy.Tests.ps1 -EnableExit
+
+  promote:
+    needs: [smoke, deployment-tests]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Advance production to the passing commit
+        run: git push origin HEAD:refs/heads/production

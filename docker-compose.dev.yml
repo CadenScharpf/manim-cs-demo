@@ -1,0 +1,37 @@
+services:
+  gateway:
+    depends_on:
+      web:
+        condition: service_started
+    volumes:
+      - ./apps/web/public/examples:/srv/examples:ro
+  web:
+    build:
+      target: workspace
+    command: ["sleep", "infinity"]
+    working_dir: /app
+    healthcheck:
+      disable: true
+    environment:
+      APP_ENV: development
+      MOCK_RENDERER: ${MOCK_RENDERER:-0}
+      PNPM_HOME: /pnpm
+    networks: [edge, appnet, dbnet]
+    volumes:
+      - .:/app
+      - workspace-modules:/app/node_modules
+      - web-modules:/app/apps/web/node_modules
+      - contracts-modules:/app/packages/contracts/node_modules
+      - database-modules:/app/packages/database/node_modules
+      - pnpm-store:/app/.pnpm-store
+  renderer:
+    environment:
+      APP_ENV: development
+      MOCK_RENDERER: ${MOCK_RENDERER:-0}
+
+volumes:
+  workspace-modules:
+  web-modules:
+  contracts-modules:
+  database-modules:
+  pnpm-store:

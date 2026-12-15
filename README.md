@@ -1,16 +1,26 @@
 # Manim-CS Demo
 
-Planned interactive sorting demo for [Manim-CS](https://github.com/CadenScharpf/manim-cs). Visitors choose an algorithm, edit an array and render a video with the Python library.
+Choose a sorting algorithm, edit an array and render a Manim-CS video. The demo supports Bubble Sort, Selection Sort and Insertion Sort with 2–8 integers from 0 to 999. Matching examples play immediately, and generated videos can be watched or downloaded.
 
-**Status** — Design review. This checkout contains the implementation specification. The application and production site are pending.
+## Run locally
 
-## Project documentation
+Install Docker with Compose v2. Start the production build on loopback with the example settings.
 
-- [Implementation specification and decisions Q1–Q38](docs/specification.md)
+```sh
+docker compose --env-file .env.example up --build -d --wait
+bash scripts/smoke-production.sh http://localhost:18430
+```
+
+Open [localhost:18430](http://localhost:18430). Use `docker compose --env-file .env.example down` to stop the project and keep its volumes.
+
+For development, copy `.env.example` to `.env` and reopen in the VS Code Dev Container. Run **Dev:Run** or `pnpm dev`. The nginx gateway serves the editor and video files from the same address. From the host, use `bash docker.workspace.sh pnpm install --frozen-lockfile` followed by `bash docker.workspace.sh pnpm dev`.
+
+## Documentation
+
+- [Specification and decisions Q1–Q38](docs/specification.md)
 - [Render API, job lifecycle and data model](docs/rendering.md)
-- [Verification, delivery and production rollout](docs/delivery.md)
+- [Delivery and test criteria](docs/delivery.md)
+- [Implementation report and benchmark results](docs/report.md)
+- [Development, operations and HomeLab rollout](docs/operations.md)
 
-Target public repository — `CadenScharpf/manim-cs-demo`
-Target host — `https://manimcs.cadenscharpf.com`
-
-Implementation is one coordinated change across the demo, Python library, HomeLab and portfolio. Live rollout is separate. Keep these documents current as tests replace estimates with measured results.
+TanStack Start serves the editor and API. PostgreSQL holds the queue. A private Python worker uses the pinned [Manim-CS library](https://github.com/CadenScharpf/manim-cs/tree/demo-renderer) and publishes verified MP4s for nginx to serve. The production hostname is `manimcs.cadenscharpf.com`.

@@ -1,0 +1,30 @@
+{
+  "name": "manim-cs-demo",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "dev": "turbo run dev --filter=@demo/web",
+    "build": "turbo run build --filter=@demo/web",
+    "typecheck": "turbo run typecheck",
+    "test": "vitest run",
+    "lint": "eslint .",
+    "test:e2e": "playwright test",
+    "db:migrate": "node packages/database/src/migrate.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "@playwright/test": "^1.61.0",
+    "@types/node": "^24",
+    "eslint": "^9.39.0",
+    "eslint-plugin-react-hooks": "^7",
+    "turbo": "^2.11.14",
+    "typescript": "^5.9",
+    "typescript-eslint": "^8",
+    "vitest": "^4",
+    "jsdom": "^29"
+  }
+}

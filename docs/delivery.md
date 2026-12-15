@@ -25,13 +25,13 @@ Record hardware, Docker settings, commit, Python, Manim and FFmpeg versions, pro
 
 | Algorithm | Input | Profile | Runs | Time | Peak memory | File size | Visual check |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| All three | Matrix above | Both | 0 | Pending | Pending | Pending | Pending |
+| All three | Matrix above | Both | 36 | [Measured results](report.md#benchmark) | [Measured results](report.md#benchmark) | [Measured results](report.md#benchmark) | Sample and browser verification |
 
 Prefer 720p30 if representative cases meet the deadline and resource budget. If they fail, optimize and rerun, then document the measured tradeoff before changing the default quality or advertised maximum. Never silently drop an algorithm.
 
 ## Local development contract
 
-These are planned entry points. Verify commands in a fresh checkout before presenting them as working setup instructions.
+The [operations guide](operations.md) contains the commands and test setup.
 
 1. Copy .env.example to .env. Choose a unique COMPOSE_PROJECT_NAME and free PORT, initially 18430. Keep secrets out of examples.
 2. Reopen in the VS Code Dev Container. Install frozen pnpm and uv dependencies. Start nginx, PostgreSQL and worker through Compose. Apply Drizzle migrations.
@@ -70,6 +70,6 @@ These steps describe future operator actions. No live changes are part of design
 6. Mirror Portfolio's Windows task with its own name and lock. Run at logon and every minute while signed in. Verify clean checkout, exact production revision, health checks, rollback and status reporting. Document what happens after reboot and how to disable the task.
 7. On failure, pause automatic retries, restore the previous known-good revision and recheck public health. Preserve volumes. Restore data only from a verified backup if required. For first-launch failures withdraw the demo link and isolate the new vhost without disrupting other sites.
 
-## Review status
+## Implementation evidence
 
-No renderer benchmarks, package upgrades, browser tests, live DNS checks, certificate verification or deployments have taken place as part of this specification. Replace pending entries with evidence during implementation and rollout.
+The [implementation report](report.md) records local results. DNS, origin certificate and deployment-host checks remain part of live rollout.
