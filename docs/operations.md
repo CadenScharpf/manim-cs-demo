@@ -42,15 +42,29 @@ Use the environment file and Compose overrides for the stack you are inspecting.
 
 Set `RENDER_PROFILE=sd` for 480p at 15 fps. The default worker is limited to two CPUs and 2 GB of memory. To increase concurrency, set `RENDER_CONCURRENCY` to the global slot limit and scale the renderer service to the same number of replicas. Each container launches one child at a time. For example, use `build.prod.sh --scale renderer=2` with `RENDER_CONCURRENCY=2`. Size memory and disk for all replicas.
 
-## HomeLab production rollout
+## HomeLab production operations
 
-This application is reserved for future onboarding to the shared hosting platform. A successful production Git promotion does not mean the demo is publicly deployed; keep the route and central app automation disabled until the hosting operator verifies it.
+The demo is live at [manimcs.cadenscharpf.com](https://manimcs.cadenscharpf.com/). The verified initial release completed public smoke and a new real render with seekable/downloadable MP4. Production Git promotion alone is not evidence of a running deployment: inspect the central host's verified app state.
 
-1. Wait for the passing GitHub Actions tests (workspace, real rendering, browser/smoke checks and Windows deployment tests). The pinned public reusable promotion workflow at `3f286efa68bff989d0b0a88afb4e6a57b8d4fc45` advances `production` only for a passing current main push and fast-forward update. No hosting secrets are passed.
-2. Prepare a dedicated clean deployment clone with read access to `production`, Git for Windows and Docker Desktop in Linux containers mode. Copy `.env.production.example` to ignored `.env.production`. Generate independent URL-safe passwords and a quota digest secret of at least 32 characters; set the intended HTTPS `APP_ORIGIN`. Do not commit the production environment file.
-3. Use the standard production base and ingress override with a unique stable Compose project name. Only the gateway joins the shared ingress network as `manimcs-gateway:80`; database, renderer and media services stay private. Do not publish host ports. The hosting platform's initialization and readiness checks must precede publishing the hostname.
-4. Register the site using the hosting platform's approved registry and shared tunnel. No dedicated tunnel, direct-origin DNS, router port forward, origin SSL key or separate scheduled app task is required. The shared edge must validate the trusted connector and overwrite `X-Manim-Client` with the validated visitor address. Never trust a visitor-supplied identity header.
-5. Once the hosting operator has staged the approved route, run `bash scripts/smoke-production.sh https://manimcs.cadenscharpf.com` and perform a real render and playback; verify anonymous quotas and media controls. Confirm existing sites are unaffected. Enable central deployment only after a verified release is recorded. Publish the portfolio link only after the demo is reachable and verified.
-6. Use the central hosting operator commands for normal polling, status, rollback, offboarding and recovery once the shared deployment engine has been adopted. Until then, keep this app unregistered for active deployment; the existing app-local deployment scripts remain as test/compatibility tooling, not instructions to install a competing task.
+The pinned public reusable promotion workflow at `3f286efa68bff989d0b0a88afb4e6a57b8d4fc45` advances `production` only for a passing current main push using a fast-forward update. Workspace, real-render, browser/smoke and Windows deployment tests execute first. No hosting secrets are passed. Review and test workflow changes before updating the pin.
 
-If initial onboarding fails, withdraw the staged public route and preserve database/media volumes. If a later release fails, use the last verified compatible revision and public smoke checks to recover. Do not delete persistent data or recreate the production environment as part of routine rollback.
+The production contract:
+- A dedicated clean clone and ignored `.env.production` with independent URL-safe database passwords and quota digest secret, and `APP_ORIGIN=https://manimcs.cadenscharpf.com`. Preserve existing credentials and volumes; never regenerate them for ordinary upgrades.
+- Base and ingress Compose files use the registered `manimcs-demo` project. Only the gateway joins the application ingress network as `manimcs-gateway:80`; database, renderer and media remain private. No host ports.
+- The existing shared Cloudflare Tunnel's exact published hostname routes to HTTP service `homelab-edge:8082` with the original Host header. The private edge accepts identity only from the trusted connector and overwrites `X-Manim-Client` with the validated visitor address. Never trust a visitor-supplied identity header. Do not create a dedicated tunnel, direct-origin DNS, router port forward or origin certificate.
+- The single HomeLab deployment task runs at logon and every minute while its account is signed in. It uses the shared central engine. The app-local deploy and installer scripts are compatibility/test tooling, not live operational instructions on this host.
+
+From the HomeLab platform production clone, the hosting operator uses:
+
+```powershell
+cd "$env:USERPROFILE\HomeLab\WindowsHomeLab"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\Deploy-HomeLab.ps1 -Status -App manimcs
+Get-ScheduledTaskInfo -TaskName 'HomeLab Auto Deploy'
+Get-Content "$env:USERPROFILE\HomeLab\manim-cs-demo\.deploy\central-deploy.log" -Tail 30
+```
+
+Use central `-App manimcs -Force` only for a reviewed production tip, `-App manimcs -Verify` for a matching privately ready/current revision, or `-App manimcs -Rollback` for a compatible verified fallback. Inspect pending state before explicit recovery; preserve media and PostgreSQL volumes, ignored environment and deployment history. Rollback of code cannot undo incompatible database migrations.
+
+For a new host or re-onboarding, use the platform operator's registration, private preparation, route-only publication and first public verification gates; do not enable automatic deployment or publish the Portfolio link before real-render and public health checks pass. Withdraw an unsuccessful first-launch route and preserve data. Never install a competing task. See the platform's central deployment runbook for recovery and offboarding.
+
+For ongoing public checks, run `bash scripts/smoke-production.sh https://manimcs.cadenscharpf.com` and, when necessary, perform a small controlled real render to verify polling, playback and downloads. Use disposable/local automated tests for repeated quota, ownership, cancellation and cache checks to avoid unnecessary production rendering. Confirm neighboring sites still serve.

@@ -1,5 +1,7 @@
 # Implementation report
 
+> Historical implementation-time evidence. The standalone hosting/task proposal and rollout status below describe the original plan, not current instructions. The live app now uses the shared HomeLab central deployment and tunnel; see [current operations](operations.md#homelab-production-operations).
+
 [Design decisions](specification.md) · [Render contract](rendering.md) · [Operations](operations.md)
 
 ## Delivered

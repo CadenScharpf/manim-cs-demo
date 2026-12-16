@@ -1,4 +1,12 @@
 #Requires -Version 5.1
+<#
+.SYNOPSIS
+Legacy standalone deployment task installer (compatibility tooling).
+.DESCRIPTION
+Do not run against the centrally managed HomeLab clone. The shared HomeLab
+Auto Deploy task manages Manim-CS via the registered application entry.
+See docs/operations.md for current hosting instructions.
+#>
 [CmdletBinding(SupportsShouldProcess)]
 param()
 
