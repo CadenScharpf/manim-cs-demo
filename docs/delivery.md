@@ -58,18 +58,17 @@ Create the public CadenScharpf/manim-cs-demo repository. Verify all included dep
 
 Run formatting, lint, type checks, tests, clean image builds, migrations, real animation smoke tests and production-like route checks on pull requests and main. Run Windows deployment tests separately. Promote only the exact passing main commit after all checks succeed. Use fast-forward updates to production, reject stale runs and never promote from a pull request. Limit write access to the promotion job. Do not install a live deployment task as part of CI.
 
-## Separate live rollout
+## Shared HomeLab rollout
 
-These steps describe future operator actions. No live changes are part of design review.
+The original standalone origin/TLS and scheduler proposal was superseded by the shared HomeLab platform. These are the operator gates for first deployment or re-onboarding; use [current operations](operations.md#homelab-production-operations) for the running site.
 
-1. Confirm the origin certificate covers manimcs.cadenscharpf.com, verify Cloudflare DNS and proxy settings, and confirm Full (strict) TLS where applicable. Check the HomeLab DDNS configuration covers the new hostname. Do not assume the apex certificate covers subdomains.
-2. Confirm the external homelab-ingress network exists on the deployment Docker engine. Mirror the portfolio ingress override. Join only the gateway with alias manimcs-gateway and remove the loopback binding. Keep web, database, worker and media private.
-3. Prepare a dedicated clean deployment clone on the Windows Docker Desktop host. Configure read-only Git access, Git Bash, production environment file, independent credentials, storage and backups. Verify migration compatibility with rollback.
-4. Start the tested revision using the ingress override. Verify gateway health within Docker. Add the HomeLab nginx vhost with HTTP-to-HTTPS redirect, Docker DNS resolution, preserved Host and forwarded HTTPS scheme, sanitized client identity and upstream http://manimcs-gateway:80. Validate nginx before reloading.
-5. Smoke-test the public hostname, existing portfolio, example, real submission, status, playback, seek and download. Activate the portfolio link only after the demo is healthy. Coordinate merges with existing automatic deployments.
-6. Mirror Portfolio's Windows task with its own name and lock. Run at logon and every minute while signed in. Verify clean checkout, exact production revision, health checks, rollback and status reporting. Document what happens after reboot and how to disable the task.
-7. On failure, pause automatic retries, restore the previous known-good revision and recheck public health. Preserve volumes. Restore data only from a verified backup if required. For first-launch failures withdraw the demo link and isolate the new vhost without disrupting other sites.
+1. Review the passing production revision. Prepare a dedicated clean clone, ignored production environment with independent credentials, stable project, capacity and backups. Verify migration compatibility.
+2. Register the app with routing and deployment disabled. Use the central preparation command to build and verify the private Compose stack. Only the gateway joins application ingress as `manimcs-gateway:80`; keep web, database, worker and media private, and publish no host ports.
+3. After private readiness, promote route-only registry activation. Publish only the exact hostname on the existing HomeLab Cloudflare Tunnel, HTTP service `homelab-edge:8082` and matching Host header. Validate the trusted connector/visitor-header policy; no direct DDNS, per-app TLS certificate or additional tunnel.
+4. Run central public verification and smoke-test the hostname, Portfolio, editor, example media, a fresh real submission and seek/download. Exercise anonymous quota, cancellation and ownership in the existing automated tests and appropriate controlled live checks.
+5. Enable app polling only after the first verified release; check the next unchanged poll. Use the existing single HomeLab task; no app-specific scheduler. Publish the Portfolio link only after public rendering verification.
+6. On failure, preserve data and withdraw a failed first-launch route. For a later failure, restore a compatible verified release through the central engine. Never disturb unrelated apps.
 
 ## Implementation evidence
 
-The [implementation report](report.md) records local results. DNS, origin certificate and deployment-host checks remain part of live rollout.
+The [implementation report](report.md) records local results. The report captures implementation-time results; current public hosting and recovery are described in [operations](operations.md).
