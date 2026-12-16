@@ -88,18 +88,8 @@ jobs:
   promote:
     needs: [smoke, deployment-tests]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
     permissions:
       contents: write
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          fetch-depth: 0
-      - name: Advance production to the passing commit
-        run: |
-          current=$(git ls-remote --exit-code origin refs/heads/main | cut -f1)
-          if [[ "$current" != "$GITHUB_SHA" ]]; then
-            echo "Main advanced while this commit was testing"
-            exit 0
-          fi
-          git push origin HEAD:refs/heads/production
+    uses: CadenScharpf/monorepo-example-project/.github/workflows/promote-production.yml@3f286efa68bff989d0b0a88afb4e6a57b8d4fc45
+    with:
+      tested_sha: ${{ github.sha }}
